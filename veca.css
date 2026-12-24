@@ -300,7 +300,7 @@ main > section.pasos { background: var(--suave); }
 .trato { list-style: none; display: grid; gap: 14px; margin: 44px 0 0; padding: 0; }
 .trato li { padding-top: 14px; border-top: 1px solid #b7c3f3; font-size: 17px; line-height: 1.45; color: var(--noche); }
 
-/* ---------- servicios: el ícono de VECA es el índice, y cada letra marca su servicio */
+/* ---------- servicios: el índice lleva a cada uno; en celular son pestañas y se ve uno a la vez */
 main > section.servicios { padding-top: 104px; background: none; }
 .servicios h1 { margin: 0; font-size: 42px; line-height: 1.05; letter-spacing: -.035em; font-weight: 400; max-width: 12ch; }
 .serv__cab p { margin: 14px 0 0; font-size: 18px; line-height: 1.45; color: var(--muted); max-width: 38ch; }
@@ -354,6 +354,35 @@ html .serv__texto a.btn { margin-top: 24px; }
 .etapas li { padding: 18px 16px; border-radius: 14px; border: 1.5px dashed rgb(255 255 255 / .6); font-size: 17px; font-weight: 600; }
 .etapas li:first-child { background: #fff; border: 1.5px solid #fff; color: var(--noche); }
 .etapas p { margin: 14px 0 0; font-size: 16px; line-height: 1.45; }
+.grupo summary { list-style: none; cursor: default; }
+.grupo summary::-webkit-details-marker { display: none; }
+@media (max-width: 639px) {
+  main > section.servicios { padding-top: 92px; }
+  .servicios h1 { font-size: 36px; }
+  .elige .serv__cab { display: contents; }
+  .elige .indice { position: sticky; top: var(--nav, 64px); z-index: 5; grid-template-columns: 1fr 1.24fr 1fr .86fr; gap: 6px; width: auto; margin: 16px calc(-1 * var(--gut)) 0; padding: 10px 12px; border-radius: 0; background: #fff; }
+  .elige .indice a { aspect-ratio: auto; height: 68px; gap: 6px; border-radius: 14px; background: var(--suave); color: var(--noche); font-size: min(14px, 3.9vw); }
+  .elige .indice a svg { width: 30px; height: 26px; fill: var(--noche); }
+  .elige .indice a[aria-current] { background: var(--noche); color: #fff; }
+  .elige .indice a[aria-current] svg { fill: #fff; }
+  .elige .indice a[aria-current][href="#pagina"] { background: var(--azul); }
+  .elige .indice a[aria-current][href="#app"] { background: var(--coral); color: var(--noche); }
+  .elige .indice a:hover svg { transform: none; }
+  .elige .indice a:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+  .elige .serv { margin-top: 18px; scroll-margin-top: calc(var(--nav, 64px) + 106px); }
+  .elige .serv:not(.es), .elige .serv h2 svg { display: none; }
+  .serv__panel { gap: 20px; padding: 6px 22px 22px; }
+  .grupo + .grupo { margin-top: -20px; border-top: 1px solid rgb(127 144 220 / .55); }
+  .grupo summary { cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 16px; align-items: center; min-height: 58px; }
+  .grupo summary::after { content: ""; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
+  .grupo[open] summary::after { background-size: 100% 2px, 0 0; }
+  .grupo summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+  .grupo ul { margin: 2px 0 22px; gap: 12px; }
+  /* el dibujo de las partes y sus números repiten la lista: en celular basta la lista y el ejemplo real */
+  .plano { display: none; }
+  .serv__panel ul li[data-n]::before { content: ""; left: 3px; top: .36em; width: 12px; height: 12px; border: 0; border-radius: 0; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
+  .serv__panel ul.si li[data-n]::before { content: ""; left: 3px; top: .28em; width: 14px; height: 8px; background: none; border: solid currentColor; border-width: 0 0 2.5px 2.5px; border-radius: 0; color: inherit; transform: rotate(-45deg); }
+}
 /* ---------- dominio, hospedaje y mantenimiento */
 main > section.linea { background: var(--noche); color: #fff; padding-top: 104px; }
 .linea h1 { margin: 0; color: #fff; font-size: 42px; line-height: 1.05; letter-spacing: -.035em; font-weight: 400; max-width: 12ch; }
