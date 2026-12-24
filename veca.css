@@ -344,6 +344,7 @@ main > section.servicios { padding-top: 104px; background: none; }
 .indice a:hover svg { transform: translateY(-5px); }
 .indice a:focus-visible { outline: 3px solid #fff; outline-offset: -12px; }
 .serv { margin-top: 72px; scroll-margin-top: 92px; }
+.serv__uso, html .serv__abre { display: none; }
 .serv h2 { margin: 0; font-size: 32px; line-height: 1.08; font-weight: 500; letter-spacing: -.025em; }
 .serv h2 svg { display: block; overflow: visible; box-sizing: border-box; width: 46px; height: 46px; margin-bottom: 16px; padding: 12px 11px; border-radius: 13px; background: var(--noche); fill: #fff; }
 .serv--pagina h2 svg { background: var(--azul); }
@@ -391,23 +392,33 @@ html .serv__texto a.btn { margin-top: 24px; }
 @media (max-width: 639px) {
   main > section.servicios { padding-top: 92px; }
   .servicios h1 { font-size: 36px; }
-  .elige .serv__cab { display: contents; }
-  .elige .indice { position: sticky; top: var(--nav, 64px); z-index: 5; grid-template-columns: 1fr 1.24fr 1fr .86fr; gap: 6px; width: auto; margin: 16px calc(-1 * var(--gut)) 0; padding: 10px 12px; border-radius: 0; background: #fff; }
-  .elige .indice a { aspect-ratio: auto; height: 68px; gap: 6px; border-radius: 14px; background: var(--suave); color: var(--noche); font-size: min(14px, 3.9vw); }
-  .elige .indice a svg { width: 30px; height: 26px; fill: var(--noche); }
-  .elige .indice a[aria-current] { background: var(--noche); color: #fff; }
-  .elige .indice a[aria-current] svg { fill: #fff; }
-  .elige .indice a[aria-current][href="#pagina"] { background: var(--azul); }
-  .elige .indice a[aria-current][href="#app"] { background: var(--coral); color: var(--noche); }
-  .elige .indice a:hover svg { transform: none; }
-  .elige .indice a:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
-  .elige .serv { margin-top: 18px; scroll-margin-top: calc(var(--nav, 64px) + 106px); }
-  .elige .serv:not(.es), .elige .serv h2 svg { display: none; }
-  .serv__panel { gap: 20px; padding: 6px 22px 22px; }
+  /* cada servicio es una tarjeta: para qué sirve, precio, tiempo y un botón que la abre */
+  .elige .indice { display: none; }
+  .elige .serv { --boton: var(--azul); --letra: #fff; margin-top: 16px; padding: 24px 22px 22px; border-radius: 28px; background: var(--claro); color: var(--noche); scroll-margin-top: calc(var(--nav, 64px) + 12px); }
+  .elige .serv__cab + .serv { margin-top: 28px; }
+  .elige .serv--pagina, .elige .serv--sistema { --boton: #fff; --letra: var(--noche); background: var(--azul); color: #fff; }
+  .elige .serv--sistema { background: var(--noche); }
+  .elige .serv--app { background: var(--suave); }
+  .elige .serv h2 { display: flex; align-items: center; gap: 14px; font-size: 25px; color: inherit; }
+  .elige .serv h2 svg { flex: none; margin: 0; background: var(--noche); }
+  .elige .serv:is(.serv--pagina, .serv--sistema) h2 svg { background: #fff; fill: var(--azul); }
+  .elige .serv--app h2 svg { background: var(--coral); fill: var(--noche); }
+  .elige .serv__uso { display: block; margin-top: 14px; }
+  .elige .serv:not(.abierto) :is(.serv__uso ~ p), .elige .serv:not(.abierto) > :is(.serv__panel, .btn) { display: none; }
+  .elige .serv.abierto .serv__uso { display: none; }
+  .elige .serv dl { margin-top: 18px; }
+  .elige .serv dt { color: inherit; opacity: .82; }
+  html.elige .serv__abre { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 52px; margin: 20px 0 0; padding: 0 20px; border: 2px solid var(--boton); border-radius: 14px; background: var(--boton); color: var(--letra); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .serv__abre svg { width: 16px; height: 16px; transition: transform 200ms; }
+  html.elige .abierto .serv__abre { background: none; border-color: currentColor; color: inherit; } .abierto .serv__abre svg { transform: rotate(180deg); }
+  .serv__abre:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  html.elige .serv > a.btn { width: 100%; margin-top: 22px; justify-content: center; background: var(--boton); color: var(--letra); }
+  .elige .serv .serv__panel { gap: 20px; margin-top: 10px; padding: 0; border-radius: 0; background: none; color: inherit; }
   .grupo + .grupo { margin-top: -20px; border-top: 1px solid rgb(127 144 220 / .55); }
   .grupo summary { cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 16px; align-items: center; min-height: 58px; }
-  .grupo summary::after { content: ""; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
-  .grupo[open] summary::after { background-size: 100% 2px, 0 0; }
+  .grupo:not(.grupo--extra) summary { cursor: default; }
+  .grupo--extra summary::after { content: ""; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
+  .grupo--extra[open] summary::after { background-size: 100% 2px, 0 0; }
   .grupo summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
   .grupo ul { margin: 2px 0 22px; gap: 12px; }
   /* el dibujo de las partes y sus números repiten la lista: en celular basta la lista y el ejemplo real */

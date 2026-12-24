@@ -70,12 +70,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   <section class="section servicios" aria-labelledby="serv-h">
     <div class="wrap">
     <header class="serv__cab">
-      <div><h1 id="serv-h">Lo que puedo hacer por tu negocio</h1><p>Elige lo que necesitas y revisa qué es, qué lleva, cuánto tarda y de qué depende el precio.</p></div>
+      <div><h1 id="serv-h">Lo que puedo hacer por tu negocio</h1><p>Elige lo que necesitas y te explico qué lleva, cuánto tarda y de qué depende el precio.</p></div>
       <nav class="indice" aria-label="Servicios"><a href="#pagina"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-pagina"/></svg>Página</a><a href="#herramienta"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-herramienta"/></svg>Herramienta</a><a href="#sistema"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-sistema"/></svg>Sistema</a><a href="#app"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-app"/></svg>App</a></nav>
     </header>
     <article class="serv serv--pagina" id="pagina">
       <div class="serv__texto">
         <h2><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-pagina"/></svg>Página para tu negocio</h2>
+        <p class="serv__uso">Para que te encuentren y te escriban.</p>
         <p>Es el lugar en internet donde tus clientes ven qué haces, dónde estás y cómo contactarte. Se abre desde Google, desde tus redes o desde un enlace que mandas por WhatsApp.</p>
         <dl><div><dt>Precio</dt><dd>Desde $2,000</dd></div><div><dt>Tiempo</dt><dd>1 semana</dd></div></dl>
         <a class="btn btn--primary" data-wa="Hola, Carlos. Quiero una página para mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Cotizar mi página</a>
@@ -113,6 +114,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <article class="serv serv--herramienta" id="herramienta">
       <div class="serv__texto">
         <h2><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-herramienta"/></svg>Página con herramienta</h2>
+        <p class="serv__uso">Para que tus clientes coticen o aparten solos.</p>
         <p>Es una página que además hace algo por ti: da precios, muestra tu catálogo o aparta citas. Tu cliente avanza sin esperar a que le contestes.</p>
         <dl><div><dt>Precio</dt><dd>Según lo que pidas</dd></div><div><dt>Tiempo</dt><dd>2 a 3 semanas</dd></div></dl>
         <a class="btn btn--primary" data-wa="Hola, Carlos. Quiero una página con cotizador, catálogo o panel para mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Cotizar una herramienta</a>
@@ -136,6 +138,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <article class="serv serv--sistema" id="sistema">
       <div class="serv__texto">
         <h2><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-sistema"/></svg>Sistema a la medida</h2>
+        <p class="serv__uso">Para llevar clientes, pagos y pendientes en orden.</p>
         <p>Es un programa para trabajar por dentro. Lo usan tú y tu equipo para llevar clientes, pagos y pendientes, en lugar de la libreta y el Excel.</p>
         <dl><div><dt>Precio</dt><dd>Según su tamaño</dd></div><div><dt>Tiempo</dt><dd>Por etapas</dd></div></dl>
         <a class="btn btn--primary" data-wa="Hola, Carlos. Quiero un sistema a la medida para mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Cotizar un sistema</a>
@@ -159,6 +162,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <article class="serv serv--app" id="app">
       <div class="serv__texto">
         <h2><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#d-app"/></svg>La app que tienes en mente</h2>
+        <p class="serv__uso">Para lanzar tu propia idea.</p>
         <p>Es un producto propio para que lo usen otras personas: tus clientes o quien tú quieras. Tú tienes la idea y yo la construyo.</p>
         <dl><div><dt>Precio</dt><dd>Según su tamaño</dd></div><div><dt>Tiempo</dt><dd>Con fecha en tu propuesta</dd></div></dl>
         <a class="btn btn--primary" data-wa="Hola, Carlos. Tengo una idea para una app y quiero platicarla." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Cotizar mi app</a>
@@ -180,38 +184,44 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
       </div>
     </article>
     <script>
-    /* en celular se ve un servicio a la vez: el índice funciona como pestañas. Sin esto salen los cuatro completos */
+    /* en celular cada servicio es una tarjeta cerrada con su botón "Ver qué incluye". Sin esto salen los cuatro completos */
     {
       const movil = matchMedia('(max-width: 639px)');
-      const servicios = [...document.querySelectorAll('.serv')], pestanas = [...document.querySelectorAll('.indice a')];
-      const elegir = id => {
-        if (!servicios.some(s => s.id === id)) return false;
-        for (const s of servicios) s.classList.toggle('es', s.id === id);
-        for (const a of pestanas) movil.matches && a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-        return true;
+      const servicios = [...document.querySelectorAll('.serv')];
+      const abrir = (s, si) => {
+        const b = s.querySelector('.serv__abre');
+        s.classList.toggle('abierto', si);
+        b.setAttribute('aria-expanded', si);
+        b.firstElementChild.textContent = si ? 'Ocultar' : 'Ver qué incluye';
       };
+      for (const s of servicios) {
+        const panel = s.querySelector('.serv__panel'), b = document.createElement('button');
+        panel.id = `incluye-${s.id}`; s.querySelector('h2').id = `titulo-${s.id}`;
+        b.type = 'button'; b.className = 'serv__abre';
+        b.innerHTML = '<span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.setAttribute('aria-controls', panel.id); b.setAttribute('aria-describedby', `titulo-${s.id}`);
+        b.addEventListener('click', () => abrir(s, !s.classList.contains('abierto')));
+        s.querySelector('.serv__texto').append(b);
+        abrir(s, false);
+      }
+      const delEnlace = () => servicios.find(s => '#' + s.id === location.hash);
       const ajustar = () => {
-        elegir(location.hash.slice(1)) || elegir('pagina');
+        for (const s of servicios) {
+          /* el botón de cotizar va al final de lo que se lee */
+          const cotizar = s.querySelector('.btn[data-wa]');
+          movil.matches ? s.append(cotizar) : s.querySelector('.serv__abre').before(cotizar);
+        }
         for (const g of document.querySelectorAll('.grupo')) {
           g.open = !movil.matches || !g.matches('.grupo--extra');
-          g.firstElementChild.tabIndex = movil.matches ? 0 : -1;
+          g.firstElementChild.tabIndex = movil.matches && g.matches('.grupo--extra') ? 0 : -1;
         }
       };
       document.documentElement.classList.add('elige');
       ajustar();
+      if (delEnlace()) abrir(delEnlace(), true);
       movil.addEventListener('change', ajustar);
-      addEventListener('hashchange', () => { if (elegir(location.hash.slice(1)) && movil.matches) document.querySelector('.serv.es').scrollIntoView(); });
-      document.querySelector('.indice').addEventListener('click', e => {
-        const a = e.target.closest('a');
-        if (!a || !movil.matches) return;
-        e.preventDefault();
-        history.replaceState(null, '', a.hash);
-        elegir(a.hash.slice(1));
-        /* si ya se había bajado, el servicio nuevo empieza desde su título */
-        const s = document.querySelector('.serv.es');
-        if (s.getBoundingClientRect().top < parseFloat(getComputedStyle(s).scrollMarginTop)) s.scrollIntoView();
-      });
-      for (const g of document.querySelectorAll('.grupo > summary')) g.addEventListener('click', e => { if (!movil.matches) e.preventDefault(); });
+      addEventListener('hashchange', () => { const s = delEnlace(); if (s) { abrir(s, true); if (movil.matches) s.scrollIntoView(); } });
+      for (const g of document.querySelectorAll('.grupo > summary')) g.addEventListener('click', e => { if (!movil.matches || !g.parentElement.matches('.grupo--extra')) e.preventDefault(); });
     }
     </script>
     </div>

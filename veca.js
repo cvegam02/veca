@@ -13,7 +13,7 @@ const visibles = new Set(), ojo = new IntersectionObserver(es => {
   for (const e of es) visibles[e.isIntersecting ? 'add' : 'delete'](e.target);
   cel.classList.toggle('guardado', visibles.size > 0);
 }, { rootMargin: '-60px 0px 0px' });
-for (const e of document.querySelectorAll('.hero .btn-row .btn--primary, .arma .btn, .serv__texto .btn, .cierre .btn, .cierre .tel, .pie')) ojo.observe(e);
+for (const e of document.querySelectorAll('.hero .btn-row .btn--primary, .arma .btn, .serv .btn[data-wa], .cierre .btn, .cierre .tel, .pie')) ojo.observe(e);
 
 // precios: lo que la persona elige se vuelve su mensaje de WhatsApp
 const arma = document.getElementById('arma');
