@@ -148,10 +148,10 @@ html .trabajos .caso a.btn { margin-top: 22px; background: #fff; color: var(--no
 @keyframes recorre { to { transform: translateY(-42%); } }
 
 /* ---------- lo que más tiempo te quita: cada renglón abre WhatsApp con ese caso ya escrito */
-main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { height: auto; min-height: 0; padding: 72px 0 80px; }
-main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) > .wrap { height: auto; display: block; }
+main > section:is(.dolores, .opiniones, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { height: auto; min-height: 0; padding: 72px 0 80px; }
+main > section:is(.dolores, .opiniones, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) > .wrap { height: auto; display: block; }
 :is(.dolores, .precios) header p { margin: 12px 0 0; font-size: 18px; line-height: 1.45; max-width: 40ch; color: var(--muted); }
-html body main > section.section:is(.trabajos, .dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { min-height: 0; }
+html body main > section.section:is(.trabajos, .dolores, .opiniones, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { min-height: 0; }
 main > section.dolores { background: var(--noche); color: #fff; }
 .dolores h2 { color: #fff; max-width: 14ch; }
 .dolores header p { color: var(--claro); }
@@ -213,6 +213,21 @@ main > section.dolores { background: var(--noche); color: #fff; }
 .viva .dolor5:not(.visto) .orden4 i:nth-child(4) { transform: translate(12px, -14px) rotate(-22deg) scale(.8); }
 /* sube sobre el espacio que sobra al final de la laptop (lo calcula index.html) */
 .viva main > section.dolores { position: relative; z-index: 1; }
+
+/* ---------- opiniones: el trabajo de cada cliente y su frase, como mensaje */
+main > section.opiniones { background: var(--suave); }
+.opiniones ul { list-style: none; display: flex; gap: 14px; margin: 30px calc(-1 * var(--gut)) 0; padding: 0 var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
+.opiniones ul::-webkit-scrollbar { display: none; }
+.opiniones li { flex: 0 0 min(82vw, 340px); scroll-snap-align: start; }
+.op { margin: 0; height: 100%; display: flex; flex-direction: column; }
+.op a { display: block; border-radius: 20px; overflow: hidden; }
+.op a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.op img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.op blockquote { position: relative; margin: -34px 14px 0; padding: 20px 22px; border-radius: 22px 22px 22px 6px; background: #fff; color: var(--noche); }
+.op blockquote p { margin: 0; font-size: 19px; line-height: 1.4; text-wrap: pretty; }
+.op figcaption { margin: 14px 14px 0; font-size: 16px; line-height: 1.35; color: #44538c; }
+.op figcaption strong { display: block; font-size: 18px; font-weight: 600; color: var(--noche); }
+@media (min-width: 1024px) { .opiniones ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; margin: 48px 0 0; padding: 0; overflow: visible; } }
 
 /* ---------- precios: la persona arma lo que quiere tocando las partes del celular, y eso se vuelve su mensaje */
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -441,8 +456,22 @@ main > section.aviso { background: none; padding-top: 104px; }
 .aviso article ul { list-style: disc; margin: 12px 0 0; padding-left: 20px; max-width: 60ch; } .aviso article li + li { margin-top: 6px; } .aviso article li::marker { color: var(--azul); }
 .aviso article a { white-space: nowrap; color: var(--azul); font-weight: 600; text-underline-offset: 4px; }
 .falta { padding: 2px 8px; border-radius: 6px; background: var(--coral); color: var(--noche); font-weight: 600; }
+/* texto de relleno mientras llega el real: se lee normal, con su aviso de "Ejemplo" */
+.falta[data-ejemplo] { padding: 0; background: none; color: inherit; font-weight: inherit; }
+.op blockquote:has([data-ejemplo])::before { content: "Ejemplo"; display: table; margin-bottom: 8px; padding: 2px 9px; border-radius: 6px; background: var(--coral); color: var(--noche); font-size: 14px; font-weight: 600; }
+/* ---------- página de error: al ícono se le cayó una pieza */
+body:has(.perdida) { min-height: 100svh; display: flex; flex-direction: column; } body:has(.perdida) main { flex: 1; display: grid; align-items: center; }
+main > section.aviso.perdida { padding-top: 88px; }
+main > section.aviso.perdida > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.perdida__ico { width: 128px; height: auto; overflow: visible; }
+.perdida__a { transform-box: fill-box; transform-origin: 50% 50%; transform: translate(38px, 30px) rotate(14deg); }
+.viva .perdida__a { animation: se-cae 900ms cubic-bezier(.3, 0, .2, 1) 500ms backwards; }
+@keyframes se-cae { from { transform: none; } }
+.perdida .btn-row { margin-top: 28px; }
 @media (min-width: 640px) {
   main > section.aviso { padding-top: 136px; }
+  main > section.aviso.perdida { padding: 168px 0 144px; }
+  main > section.aviso.perdida > .wrap { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 88px; } .perdida__ico { width: 300px; }
   .aviso h1 { font-size: clamp(48px, 5vw, 72px); max-width: none; }
   .aviso article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 32px 0; }
   .aviso article > div > :first-child { margin-top: 0; }
@@ -517,7 +546,7 @@ html .cierre a.btn .wa { color: var(--azul); }
   .viva main > section.orden { height: 340svh; }
   main > section.trabajos { padding: 136px 0 112px; }
   .trabajos h1 { font-size: clamp(48px, 4.6vw, 64px); }
-  main > section:is(.dolores, .precios, .pasos, .servicios, .dudas, .linea, .pedir, .aviso) { padding: 104px 0 112px; }
+  main > section:is(.dolores, .opiniones, .precios, .pasos, .servicios, .dudas, .linea, .pedir, .aviso) { padding: 104px 0 112px; }
   main > section:is(.servicios, .linea) { padding-top: 136px; }
   .linea h1 { max-width: none; }
   :is(.servicios, .linea) h1 { font-size: clamp(48px, 5vw, 72px); }
