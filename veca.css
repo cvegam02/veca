@@ -131,10 +131,10 @@ html .trabajos .caso a.btn { margin-top: 22px; background: #fff; color: var(--no
 @keyframes recorre { to { transform: translateY(-42%); } }
 
 /* ---------- lo que más tiempo te quita: cada renglón abre WhatsApp con ese caso ya escrito */
-main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir) { height: auto; min-height: 0; padding: 72px 0 80px; }
-main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir) > .wrap { height: auto; display: block; }
+main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { height: auto; min-height: 0; padding: 72px 0 80px; }
+main > section:is(.dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) > .wrap { height: auto; display: block; }
 :is(.dolores, .precios) header p { margin: 12px 0 0; font-size: 18px; line-height: 1.45; max-width: 40ch; color: var(--muted); }
-html body main > section.section:is(.trabajos, .dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir) { min-height: 0; }
+html body main > section.section:is(.trabajos, .dolores, .precios, .pasos, .cierre, .servicios, .dudas, .linea, .pedir, .aviso) { min-height: 0; }
 main > section.dolores { background: var(--noche); color: #fff; }
 .dolores h2 { color: #fff; max-width: 14ch; }
 .dolores header p { color: var(--claro); }
@@ -412,6 +412,25 @@ main > section.dudas { background: var(--suave); }
 .dudas details a { color: var(--azul); text-underline-offset: 4px; }
 .dudas details p { margin: 0; padding: 0 36px 22px 0; font-size: 17px; line-height: 1.5; max-width: 60ch; color: #44538c; }
 
+/* ---------- aviso de privacidad: tema a un lado, explicación al otro */
+main > section.aviso { background: none; padding-top: 104px; }
+.aviso h1 { margin: 0; font-size: 42px; line-height: 1.05; letter-spacing: -.035em; font-weight: 400; max-width: 12ch; }
+.aviso header p { margin: 14px 0 0; font-size: 20px; line-height: 1.45; max-width: 44ch; }
+.aviso__partes { margin-top: 40px; }
+.aviso article { padding: 24px 0; border-top: 1px solid #b7c3f3; scroll-margin-top: 80px; }
+.aviso h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.aviso article p, .aviso article li { font-size: 17px; line-height: 1.5; color: #44538c; }
+.aviso article p { margin: 12px 0 0; max-width: 62ch; }
+.aviso article ul { list-style: disc; margin: 12px 0 0; padding-left: 20px; max-width: 60ch; } .aviso article li + li { margin-top: 6px; } .aviso article li::marker { color: var(--azul); }
+.aviso article a { white-space: nowrap; color: var(--azul); font-weight: 600; text-underline-offset: 4px; }
+.falta { padding: 2px 8px; border-radius: 6px; background: var(--coral); color: var(--noche); font-weight: 600; }
+@media (min-width: 640px) {
+  main > section.aviso { padding-top: 136px; }
+  .aviso h1 { font-size: clamp(48px, 5vw, 72px); max-width: none; }
+  .aviso article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 32px 0; }
+  .aviso article > div > :first-child { margin-top: 0; }
+}
+
 /* ---------- cierre: el mensaje ya empezado en un teléfono */
 main > section.cierre { background: var(--azul); color: #fff; padding-bottom: 0; }
 .cierre h2 { color: #fff; font-size: 42px; line-height: 1.05; max-width: 10ch; }
@@ -481,7 +500,7 @@ html .cierre a.btn .wa { color: var(--azul); }
   .viva main > section.orden { height: 340svh; }
   main > section.trabajos { padding: 136px 0 112px; }
   .trabajos h1 { font-size: clamp(48px, 4.6vw, 64px); }
-  main > section:is(.dolores, .precios, .pasos, .servicios, .dudas, .linea, .pedir) { padding: 104px 0 112px; }
+  main > section:is(.dolores, .precios, .pasos, .servicios, .dudas, .linea, .pedir, .aviso) { padding: 104px 0 112px; }
   main > section:is(.servicios, .linea) { padding-top: 136px; }
   .linea h1 { max-width: none; }
   :is(.servicios, .linea) h1 { font-size: clamp(48px, 5vw, 72px); }
