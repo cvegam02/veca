@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es-MX" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VECA: páginas, apps y sistemas para negocios pequeños en Hermosillo</title>
+<meta name="description" content="Hago la página de tu negocio, la app que tienes en mente o el sistema que necesitas para trabajar mejor. Hablas directo con quien lo construye.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="VECA: tu negocio, más fácil">
+<meta property="og:description" content="Páginas, apps y sistemas para negocios pequeños.">
+<!-- Al publicar: cambiar por la dirección completa, https://somosveca.com/share.png -->
+<meta property="og:image" content="https://cvegam02.github.io/veca/share.png">
+<meta property="og:url" content="https://cvegam02.github.io/veca/">
+<link rel="canonical" href="https://cvegam02.github.io/veca/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="veca.css">
+<script>
+document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);
+/* la laptop animada solo entra si la persona acepta movimiento; sin esto queda abierta y ordenada */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('viva', 'intro');
+</script>
+</head>
+<body>
+<!-- type: service
+     deal: hero centred (la repartida fue split; el brief de Carlos fija portada centrada con la laptop debajo),
+     nav nav-mega, close close-photo, footer footer-columns, rhythm dark-band, buttons tonal, mark: ícono de VECA
+     moments: pinned-chapters (en trabajos.html)
+     excepciones pedidas por Carlos: colores de marca, laptop 3D que se abre al bajar -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="V" d="M0 0H42L80 90L118 0H160L101 140H59Z"/><path id="E" d="M0 0H90V36H38V52H84V88H38V104H90V140H0Z"/>
+<path id="C" d="M122.9 19.1A72 72 0 1 0 122.9 120.9L96 94A34 34 0 1 1 96 46Z"/><path id="A" d="M0 140H42L80 50L118 140H160L101 0H59Z"/>
+<symbol id="veca" viewBox="0 -2 564 144"><use href="#V"/><use href="#E" x="172"/><use href="#C" x="276"/><use href="#A" x="404" fill="#FF5A3C"/></symbol>
+<symbol id="ico" viewBox="0 0 200 200"><path fill="#16206B" d="M99.5 0H156A44 44 0 0 1 200 44V100.5H99.5ZM0 99.5H100.5V200H44A44 44 0 0 1 0 156Z"/><path fill="#1F3FE0" d="M44 0H100V100H0V44A44 44 0 0 1 44 0Z"/><path fill="#FF5A3C" d="M100 100H200V156A44 44 0 0 1 156 200H100Z"/><g fill="#fff"><use href="#V" transform="translate(31.4 35.6) scale(.32)"/><use href="#E" transform="translate(128.6 35.6) scale(.32)"/><use href="#C" transform="translate(36.8 119.6) scale(.32)"/><use href="#A" transform="translate(117.4 119.6) scale(.32)"/></g></symbol>
+<symbol id="msj" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="VECA, inicio"><svg class="ico" aria-hidden="true"><use href="#ico"/></svg><svg class="pal" aria-hidden="true"><use href="#veca"/></svg></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="servicios.html">Servicios</a></div>
+      <div class="nav__item"><a class="nav__link" href="trabajos.html">Trabajos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pasos">Cómo trabajo</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" data-wa="Hola, Carlos. Vi tu página y quiero platicar de mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Escríbeme por WhatsApp</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text"><div class="hero__c">
+      <h1 id="hero-h" aria-label="Tu negocio, más fácil"><span class="tag" aria-hidden="true"><svg viewBox="10 -10 140 160"><use href="#V" fill="#1F3FE0" transform="rotate(90 80 70)"/></svg><span class="tag__t">tu negocio</span><svg class="tag__ec" viewBox="162 -10 240 160"><use href="#E" x="172"/><use href="#C" x="276"/></svg><svg viewBox="10 -10 140 160"><use href="#A" fill="#FF5A3C" transform="rotate(90 80 70)"/></svg></span><b aria-hidden="true">más fácil</b></h1>
+      <p class="hero__lead">Hago la página de tu negocio, la app que tienes en mente o el sistema que necesitas para trabajar mejor.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" data-wa="Hola, Carlos. Vi tu página y quiero platicar de mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Escríbeme por WhatsApp</a>
+        <a class="btn btn--secondary" href="trabajos.html">Ver trabajos</a>
+      </div>
+    </div></div></div>
+  </section>
+
+  <section class="section orden" id="orden" aria-labelledby="orden-h">
+    <span class="ancla" id="ayudas"></span>
+    <div class="orden__sticky"><div class="wrap grid orden__grid">
+      <div class="orden__text">
+        <h2 id="orden-h">Te ayudo a facilitar tu trabajo diario</h2>
+        <ul>
+          <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1F3FE0"/><use href="#V" fill="#fff" transform="translate(21.2 25.2) scale(.36)"/></svg><div><strong>Véndete mejor</strong><span>Que te encuentren y te recuerden.</span></div></li>
+          <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#16206B"/><use href="#E" fill="#fff" transform="translate(33.8 24.8) scale(.36)"/></svg><div><strong>Evita vueltas</strong><span>Tus clientes cotizan o apartan sin esperarte.</span></div></li>
+          <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#16206B"/><use href="#C" fill="#fff" transform="translate(26 24.8) scale(.36)"/></svg><div><strong>Crece con orden</strong><span>Clientes, pagos y pendientes juntos.</span></div></li>
+          <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FF5A3C"/><use href="#A" fill="#fff" transform="translate(21.2 24.8) scale(.36)"/></svg><div><strong>Ahorra tiempo</strong><span>Lo que haces a mano se hace casi solo.</span></div></li>
+        </ul>
+      </div>
+      <div class="orden__device"><div class="device" id="device" aria-hidden="true"><div class="laptop">
+        <div class="base"><div class="keys" id="keys"></div><div class="pad"></div><div class="edge"></div></div>
+        <div class="lid">
+          <div class="lid__back"><svg><use href="#ico"/></svg></div>
+          <div class="lid__front"><div class="screen"><div class="icono">
+            <div class="pz pz1"><span>¿Tienes página?</span><svg viewBox="0 0 160 140"><use href="#V"/></svg></div>
+            <div class="pz pz2"><span>¿Cuánto me cobras?</span><svg viewBox="-35 0 160 140"><use href="#E"/></svg></div>
+            <div class="pz pz3"><span>¿Y quién me debe?</span><svg viewBox="-10 0 160 140"><use href="#C"/></svg></div>
+            <div class="pz pz4"><span>¿Dónde lo apunté?</span><svg viewBox="0 0 160 140"><use href="#A"/></svg></div>
+          </div>
+          </div></div>
+        </div>
+      </div></div></div>
+    </div></div>
+  </section>
+
+  <section class="section dolores" id="dolores" aria-labelledby="dolores-h">
+    <div class="wrap">
+      <header><h2 id="dolores-h">¿Qué es lo que más tiempo te quita?</h2><p>Elige la que se parezca a tu caso y cuéntame por WhatsApp.</p></header>
+      <ul>
+        <li class="dolor dolor1"><a href="https://wa.me/526644774512" data-wa="Hola, Carlos. En mi negocio me pasa esto: me preguntan precios todo el día.">
+          <strong>Me preguntan precios todo el día</strong>
+          <div class="cuadro" aria-hidden="true"><i class="q">¿Cuánto cuesta?</i><i class="q">¿Y si son dos?</i><i class="q">¿Me pasas precios?</i><div class="ficha"><b>Cotizador</b><span>Cantidad<em>− 2 +</em></span><u>Ver mi precio</u></div></div>
+          <span class="dolor__sol">Un cotizador o catálogo en tu página</span>
+          <span class="dolor__ir"><svg aria-hidden="true"><use href="#msj"/></svg>Me pasa esto</span>
+        </a></li>
+        <li class="dolor dolor2"><a href="https://wa.me/526644774512" data-wa="Hola, Carlos. En mi negocio me pasa esto: no me encuentran en Google.">
+          <strong>No me encuentran en Google</strong>
+          <div class="cuadro" aria-hidden="true"><svg class="mapa" viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice"><path d="M-10 60 330 20M-10 150 330 118M70-10 104 220M214-10 252 220" fill="none" stroke="#fff" stroke-width="15"/><path d="M-10 212 330 176M150-10 176 220" fill="none" stroke="#fff" stroke-width="6"/></svg><svg class="pin" viewBox="5 2 14 20"><path fill="#FF5A3C" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z"/><circle cx="12" cy="9" r="2.600" fill="#fff"/></svg><div class="ficha"><b>Tu negocio</b><span>Cómo llegar<em>Llamar</em></span></div></div>
+          <span class="dolor__sol">Una página y tu perfil de Google completo</span>
+          <span class="dolor__ir"><svg aria-hidden="true"><use href="#msj"/></svg>Me pasa esto</span>
+        </a></li>
+        <li class="dolor dolor3"><a href="https://wa.me/526644774512" data-wa="Hola, Carlos. En mi negocio me pasa esto: se me olvidan las citas.">
+          <strong>Se me olvidan las citas</strong>
+          <div class="cuadro" aria-hidden="true"><div class="sem"><i>L<s></s><s></s></i><i>M<s></s><s></s></i><i>M<s></s><s></s></i><i>J<s></s><s></s></i><i>V<s></s><s></s></i></div><div class="ficha"><b>Recordatorio</b><span>Tu cita es mañana<em>10:00</em></span></div></div>
+          <span class="dolor__sol">Una agenda con recordatorios</span>
+          <span class="dolor__ir"><svg aria-hidden="true"><use href="#msj"/></svg>Me pasa esto</span>
+        </a></li>
+        <li class="dolor dolor4"><a href="https://wa.me/526644774512" data-wa="Hola, Carlos. En mi negocio me pasa esto: no sé quién me debe.">
+          <strong>No sé quién me debe</strong>
+          <div class="cuadro" aria-hidden="true"><div class="ficha"><b>Clientes</b><span>Ana<em>Pagado</em></span><span>Luis<em class="debe">Debe</em></span><span>Marta<em>Pagado</em></span></div></div>
+          <span class="dolor__sol">Un registro de clientes y pagos</span>
+          <span class="dolor__ir"><svg aria-hidden="true"><use href="#msj"/></svg>Me pasa esto</span>
+        </a></li>
+        <li class="dolor dolor5"><a href="https://wa.me/526644774512" data-wa="Hola, Carlos. En mi negocio me pasa esto: todo lo traigo en la cabeza.">
+          <strong>Todo lo traigo en la cabeza</strong>
+          <div class="cuadro" aria-hidden="true"><div class="orden4"><i>Pedidos</i><i>Citas</i><i>Pagos</i><i>Clientes</i></div></div>
+          <span class="dolor__sol">Un sistema a tu medida, empezando por una parte</span>
+          <span class="dolor__ir"><svg aria-hidden="true"><use href="#msj"/></svg>Me pasa esto</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section precios" id="precios" aria-labelledby="precios-h">
+    <div class="wrap">
+      <header><h2 id="precios-h">Arma tu proyecto y pide tu precio</h2><p>Elige qué necesitas y toca en el celular lo que quieras agregar. Recibo tu lista y te doy el precio por escrito.</p></header>
+      <form class="arma" id="arma">
+        <fieldset class="arma__tipos"><legend class="oculto">Qué necesitas</legend>
+          <label class="tipo"><input type="radio" name="tipo" value="pagina" data-pide="Quiero una página para mi negocio" checked><span><b>Página</b><strong>Desde $2,000</strong><small>Lista en 1 semana</small></span></label>
+          <label class="tipo"><input type="radio" name="tipo" value="herramienta" data-pide="Quiero una página con herramienta para mi negocio"><span><b>Página con herramienta</b><strong>Según lo que pidas</strong><small>Lista en 2 a 3 semanas</small></span></label>
+          <label class="tipo"><input type="radio" name="tipo" value="sistema" data-pide="Quiero un sistema o una app a la medida"><span><b>Sistema o app a la medida</b><strong>Según su tamaño</strong><small>Por etapas: usas y pagas una antes de la siguiente</small></span></label>
+        </fieldset>
+        <div class="arma__panel">
+          <p class="arma__guia">Toca lo que quieras agregar</p>
+          <fieldset class="arma__tel" data-tipo="pagina"><legend class="oculto">Página: qué quieres agregar</legend>
+            <p class="cap cap--hero"><b>Tu negocio</b><u>WhatsApp</u></p><p class="cap">Lo que ofreces</p>
+            <label class="slot"><input type="checkbox" value="fotos de mis trabajos"><span><b>Fotos</b><em class="art art--tiles" aria-hidden="true"><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="reseñas de mis clientes"><span><b>Reseñas</b><em class="art art--lineas" aria-hidden="true"><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="mapa con mi horario"><span><b>Mapa y horario</b><em class="art art--mapa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z"/></svg></em></span></label>
+            <label class="slot"><input type="checkbox" value="español e inglés"><span><b>Español e inglés</b><em class="art art--txt" aria-hidden="true">ES EN</em></span></label>
+            <label class="slot"><input type="checkbox" value="dominio propio"><span><b>Dominio propio</b><em class="art art--txt" aria-hidden="true">.com</em></span></label>
+          </fieldset>
+          <fieldset class="arma__tel" data-tipo="herramienta"><legend class="oculto">Página con herramienta: qué quieres agregar</legend>
+            <p class="cap cap--hero"><b>Tu negocio</b><u>WhatsApp</u></p><p class="cap">Todo lo de la página</p>
+            <label class="slot"><input type="checkbox" value="cotizador"><span><b>Cotizador</b><em class="art art--txt" aria-hidden="true">− 2 +</em></span></label>
+            <label class="slot"><input type="checkbox" value="catálogo"><span><b>Catálogo</b><em class="art art--tiles" aria-hidden="true"><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="agenda con recordatorios"><span><b>Agenda</b><em class="art art--dias" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="panel para cambiar mis precios"><span><b>Panel de precios</b><em class="art art--desliza" aria-hidden="true"><i></i></em></span></label>
+          </fieldset>
+          <fieldset class="arma__tel" data-tipo="sistema"><legend class="oculto">Sistema o app a la medida: qué quieres agregar</legend>
+            <p class="cap cap--hero"><b>Tu negocio</b><u>Entrar</u></p>
+            <label class="slot"><input type="checkbox" value="registro de clientes"><span><b>Clientes</b><em class="art art--gente" aria-hidden="true"><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="seguimiento de citas"><span><b>Citas y pendientes</b><em class="art art--dias" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="pagos"><span><b>Pagos</b><em class="art art--lineas" aria-hidden="true"><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="reportes"><span><b>Reportes</b><em class="art art--barras" aria-hidden="true"><i></i><i></i><i></i><i></i></em></span></label>
+            <label class="slot"><input type="checkbox" value="una app propia"><span><b>Mi propia app</b><em class="art art--mapa" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#ico"/></svg></em></span></label>
+          </fieldset>
+        </div>
+        <div class="arma__envio">
+          <p class="arma__msj" aria-live="polite"><span>Tu mensaje</span><q>Hola, Carlos. Quiero una página para mi negocio. ¿Cuánto costaría?</q></p>
+          <a class="btn btn--primary" data-wa="Hola, Carlos. Quiero cotizar un proyecto para mi negocio." href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Pedir mi precio</a>
+          <a class="arma__mas" href="servicios.html">Ver qué incluye cada uno</a>
+        </div>
+      </form>
+      <p class="mes"><strong>Mantenimiento, según lo que pidas</strong><span>Hospedaje, respaldo y cambios, para que tu página siga al día.</span></p>
+      <p class="precios__nota">Precios en pesos, sin IVA.</p>
+    </div>
+  </section>
+
+  <section class="section pasos" id="pasos" aria-labelledby="pasos-h">
+    <div class="wrap">
+      <h2 id="pasos-h">De la primera plática a tenerlo en línea</h2>
+      <ol>
+        <li class="paso" style="--i:0">
+          <div class="paso__texto"><h3><span>1</span>Platicamos</h3><p>30 minutos gratis para conocer tu negocio y ver cómo trabajas hoy.</p></div>
+          <div class="esc esc1" aria-hidden="true"><p class="gl gl--yo">¿Qué es lo que más tiempo te quita?</p><p class="gl">Contestar precios todo el día.</p><p class="gl gl--yo">Eso lo puede hacer tu página.</p></div>
+        </li>
+        <li class="paso" style="--i:1">
+          <div class="paso__texto"><h3><span>2</span>Te envío la propuesta</h3><p>Una hoja con lo que se hace, lo que no, el precio y la fecha de entrega.</p></div>
+          <div class="esc esc2" aria-hidden="true"><div class="hoja"><b>Propuesta</b><span>Qué se hace<i></i></span><span>Qué no se hace<i></i></span><span>Precio<i></i></span><span>Fecha de entrega<i></i></span></div></div>
+        </li>
+        <li class="paso" style="--i:2">
+          <div class="paso__texto"><h3><span>3</span>Empezamos</h3><p>Con la mitad del pago arranco tu proyecto.</p></div>
+          <div class="esc esc3" aria-hidden="true"><div class="mitad"><b>Mitad</b>para empezar</div><div class="mitad"><b>Mitad</b>al entregar</div></div>
+        </li>
+        <li class="paso" style="--i:3">
+          <div class="paso__texto"><h3><span>4</span>Lo pruebas</h3><p>Lo ves en tu celular a medio camino y me pides cambios. Incluye dos rondas de ajustes.</p></div>
+          <div class="esc esc4" aria-hidden="true"><div class="mini"><i></i><i></i><i></i></div><p class="nota">Cambia esta foto</p><p class="nota">Agrega mi horario</p></div>
+        </li>
+        <li class="paso" style="--i:4">
+          <div class="paso__texto"><h3><span>5</span>Lo entrego</h3><p>Pagas el resto, queda en línea y te explico cómo usarlo.</p></div>
+          <div class="esc esc5" aria-hidden="true"><p class="dir"><span>tunegocio.com</span><b>En línea</b></p><div class="sitio"><i><b>Tu negocio</b><u>WhatsApp</u></i><i></i><i></i><i></i></div></div>
+        </li>
+      </ol>
+      <ul class="trato">
+        <li>El dominio y las cuentas quedan a tu nombre.</li>
+        <li>Lo que no esté en la propuesta se cotiza aparte, antes de hacerlo.</li>
+        <li>Te ayudo a que Google encuentre tu página y entienda qué ofreces. El lugar en que aparece lo decide Google.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cierre" id="contacto" aria-labelledby="cierre-h">
+    <div class="wrap">
+      <div class="cierre__texto">
+        <h2 id="cierre-h">Cuéntame de tu negocio</h2>
+        <p>Soy Carlos Vega, de Hermosillo. Aquí no hay vendedor ni intermediarios: hablas directo con quien lo construye.</p>
+        <a class="btn btn--primary" data-wa="Hola, Carlos. Tengo un negocio de " href="https://wa.me/526644774512"><svg class="wa" aria-hidden="true"><use href="#msj"/></svg>Escríbeme por WhatsApp</a>
+      </div>
+      <div class="tel chat" aria-hidden="true"><div class="tel__pantalla">
+        <div class="chat__quien"><svg><use href="#ico"/></svg>Carlos Vega</div>
+        <p class="chat__globo">Hola, Carlos. Tengo un negocio de<i></i></p>
+        <div class="chat__barra"><span>Mensaje</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5v6.6l11 1.9-11 1.9z"/></svg></div>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__marca"><svg class="ico" aria-hidden="true"><use href="#ico"/></svg><svg class="pal" role="img" aria-label="VECA"><use href="#veca"/></svg></div>
+    <p>Páginas, apps y sistemas<br>Hermosillo, Sonora</p>
+    <p><a data-wa="Hola, Carlos. Vi tu página y quiero platicar de mi negocio." href="https://wa.me/526644774512">WhatsApp 664 477 4512</a><br>© 2026 Carlos Vega</p>
+  </div>
+</footer>
+
+<a class="cel" id="cel" data-wa="Hola, Carlos. Vi tu página y quiero platicar de mi negocio." href="https://wa.me/526644774512" aria-label="Mándame un mensaje por WhatsApp" title="Mándame un mensaje por WhatsApp"><svg viewBox="0 0 64 84" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="122" rx="14.5" fill="#16206B" stroke="#AAB3CC" stroke-width="1.5"/><rect x="4.5" y="4.5" width="55" height="115" rx="11" fill="#E8ECFF"/><rect x="23" y="9" width="18" height="4.5" rx="2.25" fill="#16206B"/><use href="#msj" x="13" y="23" width="38" height="38" color="#1F3FE0"/><rect x="13" y="69" width="38" height="24" rx="6" fill="#CDD6FF"/></svg></a>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="veca.js"></script>
+<script>
+{
+if (document.documentElement.classList.contains('viva')) {
+  const orden = document.getElementById('orden'), fijo = orden.querySelector('.orden__sticky'), device = document.getElementById('device');
+  const entre = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+  const suave = u => u * u * (3 - 2 * u);
+  const mezcla = (a, b, u) => a + (b - a) * u;
+  const lugar = device.parentElement, texto = orden.querySelector('.orden__text'), botones = document.querySelector('.hero .btn-row');
+  const AIRE = 24, menu = document.querySelector('.nav__bar');
+  let apagada = false, alto = 1, pedido = 0, cerrada, abierta, final;            // cada estado: { x, y, s }
+
+  const quieta = () => {
+    apagada = true;
+    document.documentElement.classList.remove('viva');
+    removeEventListener('scroll', pedir); removeEventListener('resize', medir);
+    for (const e of [lugar, device, orden]) e.removeAttribute('style');
+  };
+  // Los tres lugares de la laptop, calculados con el espacio que hay en esta pantalla.
+  // Proporciones medidas sobre el dibujo (ancho = 1): cerrada ocupa .43 de alto y 1.2 de ancho; abierta, .94 y 1.24.
+  const medir = () => {
+    if (apagada) return;
+    alto = fijo.offsetHeight;
+    const MENU = menu.offsetHeight, ancho = fijo.offsetWidth, apilada = innerWidth < 1024, celular = innerWidth < 640, barra = celular ? 72 : 0;   // barra: lugar del celular de mensajes
+    const libre = alto - MENU - barra - 2 * AIRE;
+    const lw = apilada
+      ? Math.min(560, lugar.offsetWidth, (alto - MENU - barra - texto.offsetHeight - AIRE - 8) / .93)
+      : Math.min(720, lugar.offsetWidth);
+    // sin espacio para laptop y texto juntos (celular acostado, letra muy grande): versión fija
+    if (lw < 130 || libre < 240) return quieta();
+    lugar.style.setProperty('--lw', `${lw}px`);
+    device.style.setProperty('--x', '0px'); device.style.setProperty('--y', '0px');
+    const f = fijo.getBoundingClientRect(), d = device.getBoundingClientRect();
+    const cx = d.left - f.left + d.width / 2, cy = d.top - f.top + d.height / 2, x = ancho / 2 - cx;
+    const medio = MENU + (alto - MENU - barra) / 2;
+
+    const s2 = Math.min(648, (ancho - 32) / 1.24, libre / .94) / lw;
+    const w2 = lw * s2;
+    abierta = { x, y: (celular ? alto - barra - 20 - .625 * w2 : medio - .155 * w2) - cy, s: s2 };
+    if (celular) device.style.setProperty('--libre', `${(cy + abierta.y - MENU) / w2 * 100}cqw`);
+    else device.style.removeProperty('--libre');
+
+    const s3 = apilada ? .9 : Math.min(605, lugar.offsetWidth / 1.2, libre / .94) / lw;
+    final = { x: 0, y: apilada ? 0 : medio - .155 * lw * s3 - cy, s: s3 };
+
+    // la sección siguiente sube hasta quedar cerca del contenido, sin importar qué tan alta sea la pantalla
+    const rejilla = fijo.firstElementChild.getBoundingClientRect().bottom - f.top;
+    const fondo = Math.max(rejilla, apilada ? 0 : medio + .47 * lw * s3);
+    orden.style.marginBottom = `${-Math.max(0, Math.round(alto - fondo - (celular ? 48 : 72)))}px`;
+
+    // cerrada: debajo de los botones, completa si cabe y asomándose si la pantalla es bajita
+    const pie = botones.getBoundingClientRect().bottom - orden.getBoundingClientRect().top;
+    const hueco = alto - pie - 2 * AIRE;
+    const s1 = Math.min(576, (ancho - 32) / 1.2, Math.max(420, hueco / .43)) / lw;
+    const arriba = pie + AIRE + 16 + Math.max(0, hueco - 16 - .43 * lw * s1) * (celular ? .4 : .6);
+    cerrada = { x, y: arriba - .285 * lw * s1 - cy, s: s1 };
+    pintar();
+  };
+  const pintar = () => {
+    pedido = 0;
+    if (apagada) return;
+    const total = orden.offsetHeight - alto;                    // recorrido completo de la escena
+    const p = Math.min(1, Math.max(0, -orden.getBoundingClientRect().top / total));
+    const sube = suave(entre(p, 0, .22)), abre = suave(entre(p, .03, .3));
+    const cae = entre(p, .22, .42), junta = suave(entre(p, .52, .7)), lado = suave(entre(p, .76, .96));
+    const v = device.style;
+    const en = k => mezcla(mezcla(cerrada[k], abierta[k], sube), final[k], lado);
+    v.setProperty('--x', `${en('x')}px`); v.setProperty('--y', `${en('y')}px`); v.setProperty('--s', en('s'));
+    v.setProperty('--tilt', `${mezcla(-24, -14, abre)}deg`);
+    v.setProperty('--lid', `${mezcla(-89.4, 6, abre)}deg`);
+    v.setProperty('--a', cae); v.setProperty('--b', junta);
+    orden.style.setProperty('--m', lado);
+  };
+  const pedir = () => { pedido ||= requestAnimationFrame(pintar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', medir);
+  document.fonts?.ready.then(medir);
+  medir();
+}
+}
+</script>
+</body>
+</html>
